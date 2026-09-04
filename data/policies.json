@@ -1,0 +1,282 @@
+[
+  {
+    "policy_number": "POL123456",
+    "policyholder_name": "Maya Patel",
+    "dob": "1985-06-15",
+    "policy_type": "Auto",
+    "start_date": "2026-01-01",
+    "end_date": "2026-12-31",
+    "status": "Active",
+    "coverage": {
+      "collision": true,
+      "theft": true,
+      "liability": true
+    }
+  },
+  {
+    "policy_number": "POL654321",
+    "policyholder_name": "Ethan Brooks",
+    "dob": "1990-09-20",
+    "policy_type": "Home",
+    "start_date": "2026-01-01",
+    "end_date": "2026-12-31",
+    "status": "Active",
+    "coverage": {
+      "fire": true,
+      "flood": false,
+      "theft": true
+    }
+  },
+  {
+    "policy_number": "POL482719",
+    "policyholder_name": "Ava Rodriguez",
+    "dob": "1998-03-11",
+    "policy_type": "Auto",
+    "start_date": "2025-08-15",
+    "end_date": "2026-08-15",
+    "status": "Active",
+    "coverage": {
+      "collision": true,
+      "theft": true,
+      "liability": true
+    }
+  },
+  {
+    "policy_number": "POL735204",
+    "policyholder_name": "Noah Williams",
+    "dob": "1979-11-02",
+    "policy_type": "Home",
+    "start_date": "2025-05-01",
+    "end_date": "2026-05-01",
+    "status": "Expired",
+    "coverage": {
+      "fire": true,
+      "flood": true,
+      "theft": true
+    }
+  },
+  {
+    "policy_number": "POL918563",
+    "policyholder_name": "Sofia Martinez",
+    "dob": "1994-07-28",
+    "policy_type": "Auto",
+    "start_date": "2026-02-01",
+    "end_date": "2027-02-01",
+    "status": "Active",
+    "coverage": {
+      "collision": true,
+      "theft": false,
+      "liability": true
+    }
+  },
+  {
+    "policy_number": "POL361847",
+    "policyholder_name": "Liam Chen",
+    "dob": "1988-01-19",
+    "policy_type": "Home",
+    "start_date": "2026-03-10",
+    "end_date": "2027-03-10",
+    "status": "Active",
+    "coverage": {
+      "fire": true,
+      "flood": false,
+      "theft": true
+    }
+  },
+  {
+    "policy_number": "POL527491",
+    "policyholder_name": "Isabella Turner",
+    "dob": "1992-12-05",
+    "policy_type": "Auto",
+    "start_date": "2025-12-01",
+    "end_date": "2026-12-01",
+    "status": "Active",
+    "coverage": {
+      "collision": true,
+      "theft": true,
+      "liability": true
+    }
+  },
+  {
+    "policy_number": "POL804236",
+    "policyholder_name": "Daniel Kim",
+    "dob": "1983-04-22",
+    "policy_type": "Home",
+    "start_date": "2024-09-01",
+    "end_date": "2025-09-01",
+    "status": "Expired",
+    "coverage": {
+      "fire": true,
+      "flood": false,
+      "theft": true
+    }
+  },
+  {
+    "policy_number": "POL649315",
+    "policyholder_name": "Olivia Carter",
+    "dob": "1997-10-13",
+    "policy_type": "Auto",
+    "start_date": "2026-04-01",
+    "end_date": "2027-04-01",
+    "status": "Active",
+    "coverage": {
+      "collision": true,
+      "theft": true,
+      "liability": true
+    }
+  },
+  {
+    "policy_number": "POL275830",
+    "policyholder_name": "James Wilson",
+    "dob": "1975-02-27",
+    "policy_type": "Home",
+    "start_date": "2026-01-15",
+    "end_date": "2027-01-15",
+    "status": "Active",
+    "coverage": {
+      "fire": true,
+      "flood": true,
+      "theft": false
+    }
+  },
+  {
+    "policy_number": "POL593721",
+    "policyholder_name": "Priya Shah",
+    "dob": "1996-05-30",
+    "policy_type": "Auto",
+    "start_date": "2026-06-01",
+    "end_date": "2027-06-01",
+    "status": "Active",
+    "coverage": {
+      "collision": true,
+      "theft": false,
+      "liability": true
+    }
+  },
+  {
+    "policy_number": "POL146928",
+    "policyholder_name": "Michael Anderson",
+    "dob": "1981-08-17",
+    "policy_type": "Home",
+    "start_date": "2025-11-01",
+    "end_date": "2026-11-01",
+    "status": "Active",
+    "coverage": {
+      "fire": true,
+      "flood": false,
+      "theft": true
+    }
+  },
+  {
+    "policy_number": "POL837462",
+    "policyholder_name": "Chloe Bennett",
+    "dob": "2000-01-09",
+    "policy_type": "Auto",
+    "start_date": "2026-02-15",
+    "end_date": "2027-02-15",
+    "status": "Active",
+    "coverage": {
+      "collision": true,
+      "theft": true,
+      "liability": true
+    }
+  },
+  {
+    "policy_number": "POL420175",
+    "policyholder_name": "Marcus Green",
+    "dob": "1986-06-24",
+    "policy_type": "Home",
+    "start_date": "2026-05-01",
+    "end_date": "2027-05-01",
+    "status": "Active",
+    "coverage": {
+      "fire": true,
+      "flood": true,
+      "theft": true
+    }
+  },
+  {
+    "policy_number": "POL691384",
+    "policyholder_name": "Emma Sullivan",
+    "dob": "1993-09-07",
+    "policy_type": "Auto",
+    "start_date": "2025-10-01",
+    "end_date": "2026-10-01",
+    "status": "Active",
+    "coverage": {
+      "collision": false,
+      "theft": true,
+      "liability": true
+    }
+  },
+  {
+    "policy_number": "POL358604",
+    "policyholder_name": "Arjun Mehta",
+    "dob": "1989-03-18",
+    "policy_type": "Home",
+    "start_date": "2025-06-01",
+    "end_date": "2026-06-01",
+    "status": "Expired",
+    "coverage": {
+      "fire": true,
+      "flood": false,
+      "theft": true
+    }
+  },
+  {
+    "policy_number": "POL762915",
+    "policyholder_name": "Grace Thompson",
+    "dob": "1978-12-14",
+    "policy_type": "Auto",
+    "start_date": "2026-07-01",
+    "end_date": "2027-07-01",
+    "status": "Active",
+    "coverage": {
+      "collision": true,
+      "theft": true,
+      "liability": true
+    }
+  },
+  {
+    "policy_number": "POL514287",
+    "policyholder_name": "Ryan Cooper",
+    "dob": "1991-11-26",
+    "policy_type": "Home",
+    "start_date": "2026-03-01",
+    "end_date": "2027-03-01",
+    "status": "Active",
+    "coverage": {
+      "fire": true,
+      "flood": false,
+      "theft": false
+    }
+  },
+  {
+    "policy_number": "POL903641",
+    "policyholder_name": "Nina Kapoor",
+    "dob": "1995-04-03",
+    "policy_type": "Auto",
+    "start_date": "2025-09-01",
+    "end_date": "2026-09-01",
+    "status": "Inactive",
+    "coverage": {
+      "collision": true,
+      "theft": true,
+      "liability": true
+    }
+  },
+  {
+    "policy_number": "POL687250",
+    "policyholder_name": "Lucas Martin",
+    "dob": "1984-07-16",
+    "policy_type": "Home",
+    "start_date": "2026-01-01",
+    "end_date": "2026-12-31",
+    "status": "Active",
+    "coverage": {
+      "fire": true,
+      "flood": true,
+      "theft": true
+    }
+  }
+]
