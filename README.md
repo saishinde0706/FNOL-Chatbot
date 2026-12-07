@@ -1,133 +1,88 @@
-FNOL Chatbot
+FNOL Insurance Claims Chatbot
 
-Conversation Flow
+A text-based chatbot that guides a customer through a First Notice of Loss (FNOL). It detects when a user wants to file a claim, pulls details out of free-text messages, validates the policy against a dummy dataset, collects the remaining details one question at a time, and saves a standardized JSON claim record.
 
-- Start Conversation
-The user starts the conversation by saying that they want to file an insurance claim.
-Example:
-User: "I want to file a claim."
-The chatbot recognizes that the user wants to submit an FNOL and starts the claim process.
-Bot: "I can help you file an insurance claim. What is your policy number?"
+Features
+Intent detection (keyword based) to recognize a claim request
+Entity extraction from free text: policy number, incident date, location, loss type, phone, and email
+Policy validation: policy exists, policy is active, date of birth matches, incident date is inside the coverage period and not in the future
+Input validation with re-prompts for missing, unclear, or invalid answers (dates, phone, email, Yes/No)
+Confirmation step where the user can correct any answer before submitting
+Coverage note when a policy does not list the type of loss
+Sentiment detection with the OpenAI API (falls back to a simple keyword check if no API key is set)
+Conversation logging to logs/chatbot.log
+Unique claim IDs (CLM100001, CLM100002, ...) and JSON claim records saved to claims/
+Project structure
+main.py starts the chatbot
+chatbot.py conversation flow, questions, confirmation and correction
+validation.py policy lookup and all validation rules
+nlp.py intent detection, entity extraction, sentiment
+claim_output.py claim ID generation and JSON output
+data/policies.json dummy policy dataset
+Setup
+Install Python 3.8 or newer.
+Put your policies.json file in a data/ folder next to main.py.
+Optional, for OpenAI sentiment detection: pip install openai, then set your key with export OPENAI_API_KEY=your-key (never commit a key to GitHub).
+Run python main.py.
 
-- Policy Verification
-The user provides their policy number. The chatbot checks the policy number against the dummy policy dataset.
-If the policy is found, the chatbot checks that it is active and asks the user to verify their date of birth.
-If the policy cannot be found, the chatbot asks the user to check their policy number and try again.
-Example:
-Bot: "I couldn't find that policy number. Please check the number and try again."
+Type quit at any time to leave.
 
-- Incident Information
-Once the policy is verified, the chatbot collects information about the incident.
-The information collected includes:
-Date of the incident
-Time of the incident (optional)
-Type of loss
-Description of what happened
-Location of the incident
-
-**chatbot will ask these questions one at a time.
-
-- Claimant Information
-The chatbot collects the user's contact information.
-This includes:
-Phone number
-Email address
-Additional Information
-
-**additional questions about the incident:
-
-Was a police report filed?
-Were there any injuries?
-Was a third party involved?
-Incident Date Validation
-
-- The chatbot checks that the incident date falls within the start and end dates of the user's policy.
-If the incident date is outside of the policy coverage period, the chatbot asks the user to check the date again.
-Example:
-Bot: "The incident date is outside the coverage period for this policy. Please check the date and try again."
-
-- Confirmation
-After all the information has been collected, the chatbot shows the user a summary of their claim.
-The user can review the information and either confirm it or correct something before submitting.
-Example:
-Bot: "Please review your claim information and confirm that everything is correct."
-
-- Claim Submission
-Once the user confirms the information, the chatbot generates a unique claim ID and creates the final claim record in JSON format.
-The status of a successfully submitted claim will be set to:
-FNOL_submitted
-
-
-
-Edge Cases
-
-- Invalid Policy Number
-If the user enters a policy number that is not in the dataset, the chatbot should let them know and ask them to try again.
-Example:
-User: "POL999999"
-Bot: "I couldn't find that policy number. Please check it and try again."
-
-- Inactive Policy
-If the policy is inactive, the chatbot should let the user know that the policy is no longer active.
-Example:
-Bot: "This policy has expired. Please check your policy information or contact your insurance provider."
-
-- Missing Information
-If the user does not provide an answer to a required question, the chatbot should ask for the information again.
-Example:
-User: "I don't know."
-Bot: "I still need the date of the incident to continue. What date did the incident happen?"
-
-- Invalid Email
-If the user enters an email that does not look valid, the chatbot should ask them to enter it again.
-Example:
-User: "john@email"
-Bot: "That doesn't look like a valid email. Please enter your email again."
-
-- Invalid Phone Number
-If the user enters an invalid phone number, the chatbot should ask them to provide a valid one.
-Example:
-User: "123"
-Bot: "Please enter a valid phone number."
-
-- Unexpected Response
-If the chatbot does not understand the user's answer, it should try asking the question again in a simpler way.
-Example:
-Bot: "Were there any injuries? Please answer Yes or No."
-User: "I'm not sure what you mean."
-Bot: "Did anyone get injured during the incident? Please answer Yes or No."
-
-- Correcting Information
-If the user notices that they entered something incorrectly during the confirmation step, they should be able to correct it before submitting the claim.
-Example:
-User: "The location is wrong."
-Bot: "No problem. What is the correct location?"
-
-
-Validation Rules
-Policy number exists in policies.json
-Policy status is active
-Incident date falls between the policy's start_date and end_date
-Required information cannot be blank
-Email has a basic valid format
-Phone number has a basic valid format
-DOB matches the policyholder's DOB
-
-
-Claim Output
+Sample conversation
+Bot: Welcome to the FNOL Chatbot! I can help you file an insurance claim. How can I help you today?
+You: I want to file a claim, my car was rear-ended in New Brunswick, NJ on 2026-09-01. My policy is POL123456
+Bot: I can help you file an insurance claim.
+Bot: Thanks. To verify your identity, what is your date of birth? (YYYY-MM-DD)
+You: 1990-01-01
+Bot: That doesn't match our records. Please try your date of birth again.
+You: 1985-06-15
+Bot: Thank you, you're verified.
+Bot: I picked up the date of the incident from your message: 2026-09-01
+Bot: What time did it happen? (optional, press Enter to skip)
+You:
+Bot: I picked up the type of loss from your message: Auto
+Bot: Please describe what happened.
+You: I was rear-ended at a stoplight and I'm really upset
+Bot: I'm sorry you're dealing with this. I'll keep the rest of the questions quick.
+Bot: I picked up the location from your message: New Brunswick, NJ
+Bot: What is your phone number?
+You: 123
+Bot: Please enter a valid phone number.
+You: 555-123-4567
+...
+Bot: Is everything correct? Type Yes to submit, or tell me what to change (for example: location).
+You: the location is wrong
+Bot: No problem. What is the correct location?
+You: Edison, NJ
+...
+Bot: Your claim has been submitted. Your claim ID is CLM100001.
+Sample output
+json
 {
   "claim_id": "CLM100001",
   "policy_number": "POL123456",
   "incident": {
     "date": "2026-09-01",
+    "time": "",
     "type": "Auto",
-    "description": "Rear-ended at a stoplight",
-    "location": "New Brunswick, NJ"
+    "description": "I was rear-ended at a stoplight and I'm really upset",
+    "location": "Edison, NJ"
   },
   "claimant": {
     "phone": "555-123-4567",
     "email": "maya@gmail.com"
   },
-  "status": "FNOL_SUBMITTED"
+  "additional": {
+    "police_report_filed": "Yes",
+    "injuries": "No",
+    "third_party_involved": "Yes"
+  },
+  "status": "FNOL_SUBMITTED",
+  "submitted_at": "2026-12-07T05:22:41"
 }
+Edge cases handled
 
+Invalid policy number, inactive or expired policy, wrong date of birth (three tries), incident date outside coverage or in the future, blank or "I don't know" answers, invalid email or phone, unclear Yes/No answers, unrelated messages, and corrections at the confirmation step.
+
+Possible next steps
+
+Multi-language support, a claims review dashboard, persistent storage (SQLite), and spaCy for stronger entity extraction.
