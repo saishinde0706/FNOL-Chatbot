@@ -85,4 +85,4 @@ Invalid policy number, inactive or expired policy, wrong date of birth (three tr
 
 Possible next steps
 
-Multi-language support, a claims review dashboard, persistent storage (SQLite), and spaCy for stronger entity extraction.
+Multi-language support, a claims review dashboard and persistent storage (SQLite).
