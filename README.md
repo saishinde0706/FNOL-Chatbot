@@ -1,4 +1,4 @@
-FNOL Insurance Claims Chatbot
+#FNOL Insurance Claims Chatbot
 
 A text-based chatbot that guides a customer through a First Notice of Loss (FNOL). It detects when a user wants to file a claim, pulls details out of free-text messages, validates the policy against a dummy dataset, collects the remaining details one question at a time, and saves a standardized JSON claim record.
 
